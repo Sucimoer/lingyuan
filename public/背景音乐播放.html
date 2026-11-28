@@ -1,0 +1,24 @@
+<!-- 背景音乐模块：静音自动播放，点击页面任意位置开启声音 -->
+<audio id="bgMusic" autoplay muted loop>
+    <source src="音乐文件" type="audio/mp3">
+</audio>
+
+<script>
+    const audio = document.getElementById('bgMusic');
+    // 确保静音自动播放
+    audio.muted = true;
+    audio.play().catch(e => console.log('等待用户交互'));
+
+    // 用户点击页面任意位置 → 开启声音
+    function enableAudio() {
+        if (audio && audio.muted) {
+            audio.muted = false;
+            audio.volume = 0.8;
+            audio.play().then(() => {
+                console.log('音乐已开启');
+                document.removeEventListener('click', enableAudio);
+            }).catch(e => console.warn('播放失败', e));
+        }
+    }
+    document.addEventListener('click', enableAudio);
+</script>

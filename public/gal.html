@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+	<link rel="stylesheet" href="assets/waifu.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>澪鸢 · gal</title>
+    <link rel="icon" href="images/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-image: url(images/6.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            position: relative;
+            margin: 0; padding: 0; min-height: 100vh;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+            background-color: rgba(255,248,240,0.28);
+        }
+        html.dark body::before {
+            background-color: rgba(8,8,16,0.82);
+            backdrop-filter: blur(1px);
+        }
+        nav, main { position: relative; z-index: 2; }
+        .result-card {
+            background-color: rgba(255,255,255,0.8) !important;
+            backdrop-filter: blur(2px);
+            transition: box-shadow 0.2s;
+        }
+        html.dark .result-card {
+            background-color: rgba(20,20,32,0.75) !important;
+        }
+        .result-card:hover { box-shadow: 0 12px 28px -8px rgba(0,0,0,0.2); }
+        .gradient-text {
+            background: linear-gradient(to bottom, #FF72E1, #F54C7A);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans antialiased">
+<div class="relative flex h-screen flex-col">
+    <nav class="fixed top-0 left-0 z-50 w-full border-b backdrop-blur-sm bg-background/80">
+        <div class="mx-auto flex h-14 max-w-[1280px] items-center justify-between px-6">
+            <div class="flex items-center">
+                <a class="flex items-center gap-1" href="index.html"><p class="font-bold">澪鸢ovo</p></a>
+                <ul class="ml-4 hidden gap-4 sm:flex">
+                    <li><a class="hover:text-foreground/80 text-sm" href="游戏.html">游戏</a></li>
+                    <li><a class="hover:text-foreground/80 text-sm" href="动漫.html">动漫</a></li>
+                    <li><a class="hover:text-foreground/80 text-sm" href="杂乱.html">杂乱</a></li>
+                </ul>
+            </div>
+            <div class="hidden items-center gap-2 sm:flex">
+                <a aria-label="Github" target="_blank" href="https://github.com/Sucimoer/-ovo">
+                    <svg height="24" viewBox="0 0 24 24" width="24"><path fill="currentColor" d="M12.026 2c-5.509 0-9.974 4.465-9.974 9.974 0 4.406 2.857 8.145 6.821 9.465.499.09.679-.217.679-.481 0-.237-.008-.865-.011-1.696-2.775.602-3.361-1.338-3.361-1.338-.452-1.152-1.107-1.459-1.107-1.459-.905-.619.069-.605.069-.605 1.002.07 1.527 1.028 1.527 1.028.89 1.524 2.336 1.084 2.902.829.091-.645.351-1.085.635-1.334-2.214-.251-4.542-1.107-4.542-4.93 0-1.087.389-1.979 1.024-2.675-.101-.253-.446-1.268.099-2.64 0 0 .837-.269 2.742 1.021a9.582 9.582 0 0 1 2.496-.336 9.554 9.554 0 0 1 2.496.336c1.906-1.291 2.742-1.021 2.742-1.021.545 1.372.203 2.387.099 2.64.64.696 1.024 1.587 1.024 2.675 0 3.833-2.33 4.675-4.552 4.922.355.308.675.916.675 1.846 0 1.334-.012 2.41-.012 2.737 0 .267.178.577.687.479C19.146 20.115 22 16.379 22 11.974 22 6.465 17.535 2 12.026 2z"/></svg>
+                </a>
+                <button type="button" role="switch" class="theme-switch peer inline-flex h-6 w-11 shrink-0 items-center rounded-full border-2 border-transparent cursor-pointer px-px">
+                    <span class="bg-background pointer-events-none flex h-5 w-5 items-center justify-center rounded-full shadow-lg transition-transform translate-x-0">
+                        <svg width="16" viewBox="0 0 24 24"><g fill="currentColor"><path d="M19 12a7 7 0 11-7-7 7 7 0 017 7z"/><path d="M12 22.96a.969.969 0 01-1-.96v-.08a1 1 0 012 0 1.038 1.038 0 01-1 1.04z"/></g></svg>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <main class="container mx-auto px-6 py-8 pt-20">
+        <div class="flex flex-col gap-4 px-1 pt-4 md:px-10">
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-[2fr_1px_1fr]">
+                <div class="md:pr-6">
+                    <div class="relative overflow-y-auto h-[600px] md:h-[700px] scrollbar-hide">
+                        <div class="flex flex-col">
+                            <div class="p-2"><div class="border rounded-xl shadow-sm result-card"><div class="p-6 pb-0"><a href="gal网址.html" target="_blank" class="text-lg text-blue-600 hover:underline">网址</a><p class="text-gray-600 text-sm">&nbsp;</p></div></div></div>
+                            <div class="p-2"><div class="border rounded-xl shadow-sm result-card">
+                              <div class="p-6 pb-0"><a href="gal工具.html" target="_blank" class="text-lg text-blue-600 hover:underline">gal工具</a>
+                              <p class="text-gray-600 text-sm">&nbsp;</p></div></div></div>
+							 <div class="p-2"><div class="border rounded-xl shadow-sm result-card">
+                              <div class="p-6 pb-0"><a href="gal推荐.html" target="_blank" class="text-lg text-blue-600 hover:underline">gal推荐</a>
+                               <p class="text-gray-600 text-sm">&nbsp;</p></div></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-300 dark:bg-gray-600 w-px hidden md:block"></div>
+                <div class="hidden md:block md:pl-2"><div class="gradient-text text-3xl lg:text-4xl font-semibold">澪鸢ovo</div></div>
+            </div>
+        </div>
+    </main>
+</div>
+<script>
+(function() {
+    function getStoredTheme() { return localStorage.getItem('theme') || 'light'; }
+    function applyTheme(theme) {
+        document.documentElement.classList.remove('light', 'dark');
+        document.documentElement.classList.add(theme);
+        document.documentElement.style.colorScheme = theme;
+        localStorage.setItem('theme', theme);
+        const btn = document.querySelector('.theme-switch');
+        if (btn) {
+            const isDark = theme === 'dark';
+            btn.setAttribute('aria-checked', isDark);
+            const span = btn.querySelector('span');
+            if (span) {
+                let svg = span.querySelector('svg');
+                if (svg) svg.innerHTML = isDark ? '<path fill="currentColor" d="M12 2a9 9 0 1 0 9 9c0-.46-.04-.92-.12-1.36a7 7 0 1 1-8.52-8.52c-.44-.08-.9-.12-1.36-.12z"/>' : '<g fill="currentColor"><path d="M19 12a7 7 0 11-7-7 7 7 0 017 7z"/><path d="M12 22.96a.969.969 0 01-1-.96v-.08a1 1 0 012 0 1.038 1.038 0 01-1 1.04z"/></g>';
+            }
+        }
+    }
+    function toggleTheme() { applyTheme(getStoredTheme() === 'light' ? 'dark' : 'light'); }
+    applyTheme(getStoredTheme());
+    document.querySelector('.theme-switch')?.addEventListener('click', toggleTheme);
+})();
+</script>
+<script>
+(function() {
+    if (!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) return;
+    const mobileFile = window.location.pathname.replace(/\.html$/i, '（优化）.html');
+    if (mobileFile !== window.location.pathname && !window.location.pathname.includes('/phone/')) {
+        const base = window.location.href.substring(0, window.location.href.lastIndexOf('/')+1);
+        const target = base + 'phone/' + mobileFile.split('/').pop();
+        if (confirm("📱 检测到您使用手机访问，是否跳转至手机优化版页面？")) location.href = target;
+    }
+})();
+</script>
+	<script src="assets/live2d.min.js"></script>
+<script src="assets/waifu-tips.js"></script>
+<script src="assets/autoload.js"></script>
+</body>
+</html>

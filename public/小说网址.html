@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+    <link rel="stylesheet" href="assets/waifu.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>澪鸢 · 小说网址</title>
+    <link rel="icon" href="images/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-image: url(images/6.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            position: relative;
+        }
+        body::before { content: ""; position: fixed; top:0; left:0; width:100%; height:100%; pointer-events: none; z-index:0; background-color: rgba(255,248,240,0.28); }
+        html.dark body::before { background-color: rgba(8,8,16,0.82); backdrop-filter: blur(1px); }
+        nav, main { position: relative; z-index: 2; }
+        .result-card { background-color: rgba(255,255,255,0.8) !important; backdrop-filter: blur(2px); transition: box-shadow 0.2s; }
+        html.dark .result-card { background-color: rgba(20,20,32,0.75) !important; }
+        .result-card:hover { box-shadow: 0 12px 28px -8px rgba(0,0,0,0.2); }
+        .gradient-text { background: linear-gradient(to bottom, #FF72E1, #F54C7A); background-clip: text; -webkit-background-clip: text; color: transparent; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        .pagination-btn { transition: all 0.2s ease; cursor: pointer; user-select: none; }
+        .pagination-btn.disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+        .page-number.active { background: linear-gradient(135deg, #FF72E1, #F54C7A); color: white !important; border-color: transparent !important; box-shadow: 0 4px 10px rgba(245,76,122,0.3); }
+        html.dark .page-number.active { background: linear-gradient(135deg, #FF8AEA, #FF6A8E); }
+        .search-toggle-btn.hidden { opacity: 0; transform: scale(0.25); pointer-events: none; visibility: hidden; transition: all 0.4s cubic-bezier(0.4,0,0.2,1); }
+        .search-panel.active { transform: scale(1) !important; opacity: 1 !important; pointer-events: all !important; }
+        .search-highlight { background: #ffe347; color: #1e1e2a; border-radius: 3px; padding: 0 2px; }
+        .search-highlight.active-highlight { background: #ff9632 !important; color: #000 !important; box-shadow: 0 0 0 2px #ff9632, 0 0 0 4px rgba(255,150,50,0.4); font-weight: bold; border-radius: 4px; padding: 1px 3px; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans antialiased">
+<div class="relative flex h-screen flex-col">
+    <nav class="fixed top-0 left-0 z-50 w-full border-b backdrop-blur-sm bg-background/80">
+        <div class="mx-auto flex h-14 max-w-[1280px] items-center justify-between px-6">
+            <div class="flex items-center"><a class="flex items-center gap-1" href="index.html"><p class="font-bold">澪鸢ovo</p></a>
+                <ul class="ml-4 hidden gap-4 sm:flex">
+                    <li><a class="hover:text-foreground/80 text-sm" href="游戏.html">游戏</a></li>
+                    <li><a class="hover:text-foreground/80 text-sm" href="动漫.html">动漫</a></li>
+                    <li><a class="hover:text-foreground/80 text-sm" href="杂乱.html">杂乱</a></li>
+                </ul>
+            </div>
+            <div class="hidden items-center gap-2 sm:flex">
+                <a aria-label="Github" target="_blank" href="https://github.com/Sucimoer/-ovo"><svg height="24" viewBox="0 0 24 24" width="24"><path fill="currentColor" d="M12.026 2c-5.509 0-9.974 4.465-9.974 9.974 0 4.406 2.857 8.145 6.821 9.465.499.09.679-.217.679-.481 0-.237-.008-.865-.011-1.696-2.775.602-3.361-1.338-3.361-1.338-.452-1.152-1.107-1.459-1.107-1.459-.905-.619.069-.605.069-.605 1.002.07 1.527 1.028 1.527 1.028.89 1.524 2.336 1.084 2.902.829.091-.645.351-1.085.635-1.334-2.214-.251-4.542-1.107-4.542-4.93 0-1.087.389-1.979 1.024-2.675-.101-.253-.446-1.268.099-2.64 0 0 .837-.269 2.742 1.021a9.582 9.582 0 0 1 2.496-.336 9.554 9.554 0 0 1 2.496.336c1.906-1.291 2.742-1.021 2.742-1.021.545 1.372.203 2.387.099 2.64.64.696 1.024 1.587 1.024 2.675 0 3.833-2.33 4.675-4.552 4.922.355.308.675.916.675 1.846 0 1.334-.012 2.41-.012 2.737 0 .267.178.577.687.479C19.146 20.115 22 16.379 22 11.974 22 6.465 17.535 2 12.026 2z"/></svg></a>
+                <button type="button" role="switch" class="theme-switch peer inline-flex h-6 w-11 shrink-0 items-center rounded-full border-2 border-transparent cursor-pointer px-px">
+                    <span class="bg-background pointer-events-none flex h-5 w-5 items-center justify-center rounded-full shadow-lg transition-transform translate-x-0"><svg width="16" viewBox="0 0 24 24"><g fill="currentColor"><path d="M19 12a7 7 0 11-7-7 7 7 0 017 7z"/><path d="M12 22.96a.969.969 0 01-1-.96v-.08a1 1 0 012 0 1.038 1.038 0 01-1 1.04z"/></g></svg></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <main class="container mx-auto px-6 py-8 pt-20">
+        <div class="flex flex-col gap-4 px-1 pt-4 md:px-10">
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-[2fr_1px_1fr]">
+                <div class="md:pr-6 flex flex-col h-[600px] md:h-[700px]">
+                    <div class="relative overflow-y-auto scrollbar-hide flex-1">
+                        <div id="cardsContainer" class="flex flex-col">
+                            <div class="p-2 card-item"><div class="border rounded-xl shadow-sm result-card"><div class="p-6 pb-0"><a href="https://m.bjcan8.com/" target="_blank" class="text-lg text-blue-600 hover:underline">笔尖小说</a><p class="text-gray-600 text-sm">&nbsp;</p></div></div></div>
+                            <div class="p-2 card-item"><div class="border rounded-xl shadow-sm result-card"><div class="p-6 pb-0"><a href="https://www.shencou.com/" target="_blank" class="text-lg text-blue-600 hover:underline">神凑轻小说</a><p class="text-gray-600 text-sm">&nbsp;</p></div></div></div>
+                            <div class="p-2 card-item"><div class="border rounded-xl shadow-sm result-card"><div class="p-6 pb-0"><a href="https://sbb.neiyexs.com/rank/" target="_blank" class="text-lg text-blue-600 hover:underline">搜贝贝小说网</a><p class="text-gray-600 text-sm">&nbsp;</p></div></div></div>
+                            <div class="p-2 card-item"><div class="border rounded-xl shadow-sm result-card"><div class="p-6 pb-0"><a href="https://www.sfacg.com/" target="_blank" class="text-lg text-blue-600 hover:underline">菠萝包</a><p class="text-gray-600 text-sm">&nbsp;</p></div></div></div>
+                            <div class="p-2 card-item"><div class="border rounded-xl shadow-sm result-card"><div class="p-6 pb-0"><a href="https://www.wenku8.net/login.php?jumpurl=http%3A%2F%2Fwww.wenku8.net%2Findex.php" target="_blank" class="text-lg text-blue-600 hover:underline">轻小说文库</a><p class="text-gray-600 text-sm">&nbsp;</p></div></div></div>
+                            <div class="p-2 card-item"><div class="border rounded-xl shadow-sm result-card"><div class="p-6 pb-0"><a href="https://zh.ddd101.ru/" target="_blank" class="text-lg text-blue-600 hover:underline">名著</a><p class="text-gray-600 text-sm">&nbsp;</p></div></div></div>
+                            <div class="p-2 card-item"><div class="border rounded-xl shadow-sm result-card"><div class="p-6 pb-0"><a href="https://readzn.com/" target="_blank" class="text-lg text-blue-600 hover:underline">强大的小说与漫画网址</a><p class="text-gray-600 text-sm">&nbsp;</p></div></div></div>
+                            <div class="p-2 card-item"><div class="border rounded-xl shadow-sm result-card"><div class="p-6 pb-0"><a href="https://nyaa.si" target="_blank" class="text-lg text-blue-600 hover:underline">生肉资源</a><p class="text-gray-600 text-sm">（需要魔法）</p></div></div></div>
+                        </div>
+                    </div>
+                    <div id="paginationContainer" class="flex justify-center mt-4 gap-2 flex-wrap py-2"></div>
+                </div>
+                <div class="bg-gray-300 dark:bg-gray-600 w-px hidden md:block"></div>
+                <div class="hidden md:block md:pl-2"><div class="gradient-text text-3xl lg:text-4xl font-semibold">澪鸢ovo</div></div>
+            </div>
+        </div>
+    </main>
+</div>
+<script>
+// 分页核心 (与其他页面一致)
+(function(){
+    const ITEMS_PER_PAGE=5; let currentPage=1,totalPages=1,allCards=[];
+    const container=document.getElementById('cardsContainer'),pagi=document.getElementById('paginationContainer');
+    if(!container) return;
+    function collect(){return Array.from(container.querySelectorAll(':scope > .card-item'));}
+    function render(p){
+        if(!allCards.length) return;
+        if(p<1)p=1;if(p>totalPages)p=totalPages;
+        currentPage=p;
+        const start=(currentPage-1)*ITEMS_PER_PAGE,end=start+ITEMS_PER_PAGE;
+        allCards.forEach((c,i)=>{c.style.display=(i>=start&&i<end)?'': 'none';});
+        update();
+    }
+    function buildUI(){
+        if(!pagi) return;
+        totalPages=Math.ceil(allCards.length/ITEMS_PER_PAGE);
+        pagi.innerHTML='';
+        const prev=document.createElement('button'); prev.className=`pagination-btn px-3 py-1.5 rounded-lg text-sm font-medium border bg-white dark:bg-gray-800 ${currentPage===1?'disabled opacity-50 cursor-not-allowed':''}`; prev.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg><span>Previous</span>'; if(currentPage!==1) prev.addEventListener('click',()=>go(currentPage-1)); pagi.appendChild(prev);
+        let startPage=Math.max(1,currentPage-2),endPage=Math.min(totalPages,startPage+4); if(endPage-startPage<4) startPage=Math.max(1,endPage-4);
+        if(startPage>1){addBtn(1); if(startPage>2) addEllip();}
+        for(let i=startPage;i<=endPage;i++) addBtn(i);
+        if(endPage<totalPages){if(endPage<totalPages-1) addEllip(); addBtn(totalPages);}
+        function addBtn(p){const btn=document.createElement('button'); btn.textContent=p; btn.className=`page-number pagination-btn w-9 h-9 rounded-full text-sm ${p===currentPage?'active bg-gradient-to-r from-pink-500 to-rose-400 text-white':'bg-white dark:bg-gray-800 border border-gray-300'}`; if(p!==currentPage) btn.addEventListener('click',()=>go(p)); pagi.appendChild(btn);}
+        function addEllip(){const span=document.createElement('span'); span.textContent='...'; span.className='px-2 text-gray-500'; pagi.appendChild(span);}
+        const next=document.createElement('button'); next.className=`pagination-btn px-3 py-1.5 rounded-lg text-sm font-medium border bg-white dark:bg-gray-800 ${currentPage===totalPages?'disabled opacity-50 cursor-not-allowed':''}`; next.innerHTML='<span>Next</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>'; if(currentPage!==totalPages) next.addEventListener('click',()=>go(currentPage+1)); pagi.appendChild(next);
+    }
+    function update(){buildUI();}
+    function go(p){if(p<1||p>totalPages||p===currentPage) return; currentPage=p; render(currentPage); window.dispatchEvent(new CustomEvent('paginationChanged',{detail:{page:currentPage}}));}
+    function init(){allCards=collect(); totalPages=Math.ceil(allCards.length/ITEMS_PER_PAGE); currentPage=1; allCards.forEach(c=>c.style.display='none'); render(1); if(pagi) pagi.style.display='flex';}
+    document.head.appendChild(Object.assign(document.createElement('style'),{textContent:`@keyframes fadeInUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}.card-item{animation:fadeInUp 0.2s ease-out;}`}));
+    init();
+    window.__paginationAPI={goToPage:go,getCurrentPage:()=>currentPage,getAllCards:()=>[...allCards],getItemsPerPage:()=>ITEMS_PER_PAGE,getTotalPages:()=>totalPages,getCardText:e=>{if(!e)return'';const c=e.cloneNode(true);c.querySelectorAll('script,style,.pagination-btn').forEach(el=>el.remove());return c.innerText||c.textContent||'';}};
+})();
+(function(){function getStoredTheme(){return localStorage.getItem('theme')||'light';}function applyTheme(theme){document.documentElement.classList.remove('light','dark');document.documentElement.classList.add(theme);document.documentElement.style.colorScheme=theme;localStorage.setItem('theme',theme);const btn=document.querySelector('.theme-switch');if(btn){const isDark=theme==='dark';btn.setAttribute('aria-checked',isDark);const span=btn.querySelector('span');if(span){let svg=span.querySelector('svg');if(svg) svg.innerHTML=isDark?'<path fill="currentColor" d="M12 2a9 9 0 1 0 9 9c0-.46-.04-.92-.12-1.36a7 7 0 1 1-8.52-8.52c-.44-.08-.9-.12-1.36-.12z"/>':'<g fill="currentColor"><path d="M19 12a7 7 0 11-7-7 7 7 0 017 7z"/><path d="M12 22.96a.969.969 0 01-1-.96v-.08a1 1 0 012 0 1.038 1.038 0 01-1 1.04z"/></g>';}}}function toggleTheme(){applyTheme(getStoredTheme()==='light'?'dark':'light');} applyTheme(getStoredTheme()); document.querySelector('.theme-switch')?.addEventListener('click',toggleTheme);})();
+</script>
+<!-- 智能搜索工具 (完整功能) -->
+<div class="search-widget-container" id="searchWidget" style="position:fixed;z-index:2147483647;font-family:sans-serif;"><button class="search-toggle-btn" id="searchToggleBtn" style="width:52px;height:52px;border-radius:50%;background:#4a6cf7;color:#fff;border:none;cursor:grab;display:flex;align-items:center;justify-content:center;"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button><div class="search-panel" id="searchPanel" style="position:absolute;bottom:0;right:0;width:480px;max-width:calc(100vw - 56px);background:#fff;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,0.2);padding:18px 20px;transform-origin:bottom right;transform:scale(0);opacity:0;pointer-events:none;transition:all 0.25s;display:flex;flex-direction:column;gap:12px;"><div style="display:flex;justify-content:space-between;cursor:grab" id="searchPanelHeader"><span style="font-weight:700;">🔍 智能搜索 · 跨页定位</span><button id="searchPanelClose" style="background:none;border:none;font-size:1.4rem;">✕</button></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><input id="searchKeyword" placeholder="输入关键词..." style="flex:2;padding:0 14px;height:44px;border-radius:12px;border:2px solid #e2e8f0;"><input id="searchLink" placeholder="目标链接" style="flex:1;padding:0 12px;height:44px;border-radius:12px;border:2px solid #e2e8f0;"></div><div style="display:flex;gap:8px;"><button id="btnPageSearch" style="background:#4a6cf7;color:#fff;border-radius:12px;padding:8px 16px;">📄 跨页搜索</button><button id="btnJumpSearch" style="background:#10b981;color:#fff;border-radius:12px;padding:8px 16px;">🚀 跳转搜索</button><button id="btnBaiduSearch" style="background:#fff;color:#f97316;border:2px solid #f97316;border-radius:12px;padding:8px 14px;">🌐 百度检索</button><button id="btnPrevHighlight" style="background:#f1f5f9;border-radius:40px;width:38px;">▲</button><button id="btnNextHighlight" style="background:#f1f5f9;border-radius:40px;width:38px;">▼</button><button id="btnClear" style="background:#f1f5f9;border-radius:12px;padding:8px 14px;">🗑 清除</button></div><div id="searchResultInfo" style="font-size:13px;text-align:center;"></div></div></div>
+<script>
+(function(){
+    const toggle=document.getElementById('searchToggleBtn'),panel=document.getElementById('searchPanel'),header=document.getElementById('searchPanelHeader'),close=document.getElementById('searchPanelClose'),kw=document.getElementById('searchKeyword'),lk=document.getElementById('searchLink'),btnPage=document.getElementById('btnPageSearch'),btnJump=document.getElementById('btnJumpSearch'),btnBd=document.getElementById('btnBaiduSearch'),btnClr=document.getElementById('btnClear'),btnPrev=document.getElementById('btnPrevHighlight'),btnNext=document.getElementById('btnNextHighlight'),info=document.getElementById('searchResultInfo');
+    let open=false,matches=[],idx=-1,active='';
+    let drag=false,sx,sy,sl,st,prevent=false; const w=document.getElementById('searchWidget');
+    function setPos(){if(!w.style.left||w.style.left==='auto'){w.style.left=(window.innerWidth-52-28)+'px';w.style.top=(window.innerHeight-52-28)+'px';}}
+    function constrain(){const r=w.getBoundingClientRect();let l=parseFloat(w.style.left),t=parseFloat(w.style.top);if(r.right>window.innerWidth-10)l=window.innerWidth-r.width-10;if(r.bottom>window.innerHeight-10)t=window.innerHeight-r.height-10;if(r.left<10)l=10;if(r.top<10)t=10;w.style.left=l+'px';w.style.top=t+'px';}
+    setPos();window.addEventListener('resize',constrain);
+    function startDrag(e){const t=e.target;if(!t.closest('#searchToggleBtn')&&!t.closest('#searchPanelHeader'))return;if(t.closest('#searchPanelClose'))return;e.preventDefault();const cx=e.touches?e.touches[0].clientX:e.clientX,cy=e.touches?e.touches[0].clientY:e.clientY;drag=true;sx=cx;sy=cy;const r=w.getBoundingClientRect();sl=r.left;st=r.top;document.addEventListener('mousemove',onMove);document.addEventListener('mouseup',onEnd);document.addEventListener('touchmove',onMove,{passive:false});document.addEventListener('touchend',onEnd);document.body.style.userSelect='none';}
+    function onMove(e){if(!drag)return;e.preventDefault();const cx=e.touches?e.touches[0].clientX:e.clientX,cy=e.touches?e.touches[0].clientY:e.clientY;let nl=sl+(cx-sx),nt=st+(cy-sy);nl=Math.min(Math.max(nl,-30),window.innerWidth-30);nt=Math.min(Math.max(nt,-30),window.innerHeight-30);w.style.left=nl+'px';w.style.top=nt+'px';if(Math.abs(cx-sx)>3||Math.abs(cy-sy)>3)prevent=true;}
+    function onEnd(){drag=false;document.body.style.userSelect='';document.removeEventListener('mousemove',onMove);document.removeEventListener('mouseup',onEnd);document.removeEventListener('touchmove',onMove);document.removeEventListener('touchend',onEnd);if(prevent){setTimeout(()=>prevent=false,150);}constrain();}
+    toggle.addEventListener('mousedown',startDrag);toggle.addEventListener('touchstart',startDrag,{passive:false});header.addEventListener('mousedown',startDrag);header.addEventListener('touchstart',startDrag,{passive:false});
+    function openPanel(){open=true;toggle.classList.add('hidden');panel.classList.add('active');kw.focus();}
+    function closePanel(){open=false;panel.classList.remove('active');toggle.classList.remove('hidden');}
+    toggle.addEventListener('click',(e)=>{if(prevent){e.stopImmediatePropagation();prevent=false;return;}if(!open)openPanel();else closePanel();});
+    close.addEventListener('click',closePanel); document.addEventListener('click',(e)=>{if(open&&!w.contains(e.target))closePanel();});
+    function clearHL(){document.querySelectorAll('.search-highlight').forEach(s=>{if(s.parentNode){const t=document.createTextNode(s.textContent);s.parentNode.replaceChild(t,s);}});document.body.normalize();}
+    function highlightOnPage(k){clearHL();if(!k.trim())return[];const lower=k.trim().toLowerCase();const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{if(!n.textContent||!n.textContent.trim())return NodeFilter.FILTER_REJECT;const p=n.parentNode;if(p.tagName==='SCRIPT'||p.tagName==='STYLE'||p.closest('.search-panel,.search-widget-container'))return NodeFilter.FILTER_REJECT;return n.textContent.toLowerCase().includes(lower)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});const nodes=[];let tn;while(tn=walker.nextNode())nodes.push(tn);const spans=[];const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');nodes.forEach(node=>{const text=node.textContent;const frag=document.createDocumentFragment();let last=0;const re=new RegExp(esc(k.trim()),'gi');let m;while((m=re.exec(text))!==null){if(m.index>last)frag.appendChild(document.createTextNode(text.slice(last,m.index)));const span=document.createElement('span');span.className='search-highlight';span.textContent=m[0];frag.appendChild(span);spans.push(span);last=re.lastIndex;}if(last<text.length)frag.appendChild(document.createTextNode(text.slice(last)));if(frag.childNodes.length)node.parentNode.replaceChild(frag,node);});return spans;}
+    function buildGlobal(k){const api=window.__paginationAPI;if(!api)return[];const cards=api.getAllCards(),per=api.getItemsPerPage();const lower=k.trim().toLowerCase();const res=[];for(let i=0;i<cards.length;i++){const text=api.getCardText(cards[i]).toLowerCase();let pos=0,occ=0;while((pos=text.indexOf(lower,pos))!==-1){occ++;res.push({cardIndex:i,pageNum:Math.floor(i/per)+1,occurrenceInCard:occ});pos++;}}return res;}
+    async function jumpTo(m,k){const api=window.__paginationAPI;if(!api)return false;if(m.pageNum!==api.getCurrentPage()){info.innerText=`🔁 跳转至第 ${m.pageNum} 页...`;api.goToPage(m.pageNum);await new Promise(r=>setTimeout(r,200));await new Promise(r=>setTimeout(r,80));}const spans=highlightOnPage(k);if(!spans.length)return false;const target=api.getAllCards()[m.cardIndex];if(!target)return false;const cardSpans=Array.from(target.querySelectorAll('.search-highlight'));if(m.occurrenceInCard<=cardSpans.length){document.querySelectorAll('.search-highlight').forEach(s=>s.classList.remove('active-highlight'));const act=cardSpans[m.occurrenceInCard-1];act.classList.add('active-highlight');act.scrollIntoView({behavior:'smooth',block:'center'});info.innerHTML=`✨ 匹配 ${idx+1}/${matches.length} (第${m.pageNum}页) <span style="background:#ff9632;color:white;padding:2px 5px;border-radius:12px;">当前激活</span>`;return true;}target.scrollIntoView({behavior:'smooth',block:'center'});return true;}
+    async function doSearch(k){if(!k.trim()){info.innerText='请输入关键词';return;}const api=window.__paginationAPI;if(!api){info.innerText='API未就绪';return;}const m=buildGlobal(k);if(m.length===0){clearHL();matches=[];idx=-1;active='';info.innerText='❌ 无匹配';return;}matches=m;idx=0;active=k;await jumpTo(matches[0],k);}
+    async function nextM(){if(!matches.length||!active){info.innerText='无搜索结果';return;}idx=(idx+1)%matches.length;await jumpTo(matches[idx],active);}
+    async function prevM(){if(!matches.length||!active){info.innerText='无搜索结果';return;}idx=(idx-1+matches.length)%matches.length;await jumpTo(matches[idx],active);}
+    function clearAll(){clearHL();matches=[];idx=-1;active='';kw.value='';lk.value='';info.innerText='';}
+    btnPage.addEventListener('click',()=>doSearch(kw.value.trim())); btnNext.addEventListener('click',nextM); btnPrev.addEventListener('click',prevM); btnClr.addEventListener('click',clearAll);
+    btnJump.addEventListener('click',()=>{const k=kw.value.trim(),l=lk.value.trim();if(!k){info.innerText='请输入关键词';return;}if(!l){info.innerText='请输入链接';return;}let url=l;if(!/^https?:\/\//i.test(url))url='https://'+url;window.open(url+'#:~:text='+encodeURIComponent(k),'_blank');info.innerText='已在新窗口尝试高亮';});
+    btnBd.addEventListener('click',()=>{const k=kw.value.trim(),l=lk.value.trim();let domain=l?l.replace(/^https?:\/\//i,'').split('/')[0]:window.location.hostname;if(!k){info.innerText='请输入关键词';return;}if(!domain||domain==='localhost'){info.innerText='请输入有效域名';return;}window.open(`https://www.baidu.com/s?wd=site:${domain} ${encodeURIComponent(k)}`,'_blank');info.innerText='已打开百度站内搜索';});
+    kw.addEventListener('keydown',e=>{if(e.key==='Enter')doSearch(kw.value.trim());});
+    window.addEventListener('paginationChanged',async()=>{if(active&&matches.length&&idx>=0){await new Promise(r=>setTimeout(r,60));await jumpTo(matches[idx],active);}});
+})();
+</script>
+<script src="assets/live2d.min.js"></script>
+<script src="assets/waifu-tips.js"></script>
+<script src="assets/autoload.js"></script>
+	<script src="澪鸢_files/pagination.js"></script>
+<script src="澪鸢_files/highlight.js"></script>
+</body>
+</html>
